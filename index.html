@@ -3,15 +3,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FPS Forge</title>
 <style>
-body{margin:auto;max-width:600px;padding:20px;background:#100a1f;color:#f3efff;font:18px system-ui}
-h1{font-size:56px;margin:20px 0}
-a{display:inline-block;background:#c6ff3d;color:#141a3d;padding:14px 22px;font-weight:700}
+body{margin:0;background:#07070d;color:#f3efff;font:17px/1.5 system-ui}
+body::before{content:"500 FPS";position:fixed;top:40%;left:50%;transform:translate(-50%,-50%) rotate(-20deg);font-size:26vw;font-weight:900;white-space:nowrap;color:#c6ff3d;opacity:.08;pointer-events:none;animation:float 5s ease-in-out infinite alternate}
+@keyframes float{to{top:55%}}
+main{max-width:640px;margin:auto;padding:20px}
+h1{font-size:46px;line-height:1.05;text-align:center}
+h2{margin-top:36px}
+.center{text-align:center}
+.btn{display:inline-block;background:#c6ff3d;color:#111;padding:15px 28px;border-radius:40px;font-weight:800;text-decoration:none}
+.card{background:#151224;border:1px solid #2e2850;border-radius:14px;padding:16px;margin-bottom:8px}
 </style>
-<h1>FPS Forge</h1>
-<p>Free Fortnite tweaks for Windows PC. May add a few FPS.</p>
-<a href="fps-forge-tweaks%20(4).zip" download>Download tweaks</a>
+<main>
+<h1>Free Fortnite PC tweaks</h1>
+<div class="center"><p>May add a few FPS. Windows only.</p><a class="btn" href="fps-forge-tweaks%20(4).zip" download>Download free</a></div>
+<h2>What it changes</h2>
+<div class="card">🎮 Game Mode on</div>
+<div class="card">⚡ High performance power</div>
+<div class="card">⏺️ Game recording off</div>
+<div class="card">🖱️ Mouse acceleration off</div>
+<div class="card">🪟 Transparency off</div>
 <h2>How to use</h2>
 <ol><li>Extract the zip.</li><li>Run apply-tweaks.bat.</li><li>Restart your PC.</li></ol>
-<p>Turns on Game Mode, sets High performance power, and turns off game recording, mouse acceleration and transparency. undo-tweaks.bat restores Windows defaults.</p>
-<h2>In Fortnite</h2>
-<ul><li>Rendering mode: Performance</li><li>VSync: Off</li><li>Textures and meshes: Low</li></ul>
+<p>Run undo-tweaks.bat to set Windows defaults.</p>
+<h2>Fortnite settings</h2>
+<div class="card">Rendering mode: Performance<br>VSync: Off<br>Textures and meshes: Low</div>
+</main>
