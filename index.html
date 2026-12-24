@@ -3,28 +3,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FPS Forge</title>
 <style>
-body{margin:0;background:#07070d;color:#f3efff;font:17px/1.5 system-ui}
-body::before{content:"500 FPS";position:fixed;top:40%;left:50%;transform:translate(-50%,-50%) rotate(-20deg);font-size:26vw;font-weight:900;white-space:nowrap;color:#c6ff3d;opacity:.08;pointer-events:none;animation:float 5s ease-in-out infinite alternate}
-@keyframes float{to{top:55%}}
+body{margin:0;background:#07111f;color:#eef8ff;font:16px/1.5 system-ui}
 main{max-width:640px;margin:auto;padding:20px}
-h1{font-size:46px;line-height:1.05;text-align:center}
-h2{margin-top:36px}
-.center{text-align:center}
-.btn{display:inline-block;background:#c6ff3d;color:#111;padding:15px 28px;border-radius:40px;font-weight:800;text-decoration:none}
-.card{background:#151224;border:1px solid #2e2850;border-radius:14px;padding:16px;margin-bottom:8px}
+header{text-align:center;padding:30px 0}
+h1{font-size:52px;margin:0;color:#c6ff3d}
+.btn{display:inline-block;background:#c6ff3d;color:#111;padding:14px 28px;border-radius:12px;font-weight:800;text-decoration:none}
+.panel{background:#0f2036;border:1px solid #24466e;border-radius:16px;padding:16px;margin:14px 0}
+label{display:flex;gap:12px;padding:8px 0}
+progress{width:100%;accent-color:#c6ff3d}
 </style>
 <main>
-<h1>Free Fortnite PC tweaks</h1>
-<div class="center"><p>May add a few FPS. Windows only.</p><a class="btn" href="fps-forge-tweaks%20(4).zip" download>Download free</a></div>
-<h2>What it changes</h2>
-<div class="card">🎮 Game Mode on</div>
-<div class="card">⚡ High performance power</div>
-<div class="card">⏺️ Game recording off</div>
-<div class="card">🖱️ Mouse acceleration off</div>
-<div class="card">🪟 Transparency off</div>
-<h2>How to use</h2>
-<ol><li>Extract the zip.</li><li>Run apply-tweaks.bat.</li><li>Restart your PC.</li></ol>
-<p>Run undo-tweaks.bat to set Windows defaults.</p>
-<h2>Fortnite settings</h2>
-<div class="card">Rendering mode: Performance<br>VSync: Off<br>Textures and meshes: Low</div>
+<header><h1>FPS Forge</h1><p>Free Fortnite tweaks for Windows. May add a few FPS.</p><a class="btn" href="fps-forge-tweaks%20(4).zip" download>Download for Windows</a></header>
+<div class="panel"><b id="n">0 applied</b><progress id="p" value="0" max="11"></progress></div>
+<div class="panel"><h3>⚡ FPS (in the download)</h3>
+<label><input type="checkbox">Game Mode on</label>
+<label><input type="checkbox">High performance power</label>
+<label><input type="checkbox">Game recording off</label>
+<label><input type="checkbox">Transparency off</label></div>
+<div class="panel"><h3>🖱️ Mouse (in the download)</h3>
+<label><input type="checkbox">Mouse acceleration off</label></div>
+<div class="panel"><h3>🎮 Fortnite (do these yourself)</h3>
+<label><input type="checkbox">Performance rendering mode</label>
+<label><input type="checkbox">Low textures and meshes</label>
+<label><input type="checkbox">NVIDIA Reflex on (NVIDIA only)</label></div>
+<div class="panel"><h3>🧹 Cleanup (do these yourself)</h3>
+<label><input type="checkbox">Turn off unneeded startup apps</label>
+<label><input type="checkbox">Close browsers and recorders</label>
+<label><input type="checkbox">Update graphics driver</label></div>
+<div class="panel"><b>How to use:</b> extract the zip, run apply-tweaks.bat, restart. undo-tweaks.bat sets Windows defaults.</div>
 </main>
+<script>
+onchange=()=>{const c=document.querySelectorAll(':checked').length;p.value=c;n.textContent=c+' applied'}
+</script>
