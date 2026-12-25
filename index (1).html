@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FNS TWEAKS: free Fortnite FPS tweaks</title>
+<meta name="description" content="Free Fortnite FPS tweaks for Windows PC. 149 tweaks, an undo file, and a checklist. Every change explained.">
+<style>
+:root{--bg:#060d19;--card:#0e1c30;--line:#21406a;--ink:#eef6ff;--mute:#9db2cc;--lime:#c6ff3d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg) fixed;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-image:radial-gradient(900px 500px at 10% -10%,#1d3f8f66,transparent 60%),radial-gradient(700px 500px at 100% 8%,#3b1a8a55,transparent 60%),radial-gradient(600px 400px at 50% 110%,#0d554755,transparent 60%)}
+.wrap{max-width:680px;margin:auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:#060d19cc;border-bottom:1px solid #21406a66}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center;font-style:normal;font-size:16px}
+.btn{border:0;border-radius:14px;padding:15px 26px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.b1{background:var(--lime);color:#0a1020;box-shadow:0 8px 30px #c6ff3d40}
+.b2{background:#ffffff12;color:var(--ink);border:1px solid var(--line)}
+.hero{text-align:center;padding:50px 0 18px}
+.pill{display:inline-block;border:1px solid #c6ff3d55;color:var(--lime);background:#c6ff3d14;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:700}
+h1{font-size:clamp(34px,9.5vw,56px);line-height:1.05;margin:18px 0 14px;letter-spacing:-1.5px;font-weight:900}
+h1 span{background:linear-gradient(90deg,#c6ff3d,#22e6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);max-width:520px;margin:0 auto 24px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.fine{color:var(--mute);font-size:13px;margin:16px auto 0;max-width:460px}
+.stats,.steps{display:grid;gap:8px;margin:22px 0}
+.stats{grid-template-columns:repeat(4,1fr)}
+.steps{grid-template-columns:repeat(3,1fr);margin-top:0}
+.stats div,.step{background:#0e1c30aa;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.stats b{display:block;font-size:22px;color:var(--lime)}
+.stats span{font-size:12px;color:var(--mute)}
+.step{font-size:14px;color:var(--mute)}
+.step b{display:block;font-size:26px;color:var(--lime)}
+h2{font-size:24px;margin:34px 0 12px;letter-spacing:-.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.prog{display:flex;align-items:center;gap:16px}
+#ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(#c6ff3d 0deg,#1c3a5e 0)}
+#ring div{width:60px;height:60px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--lime);color:#111;border-color:var(--lime)}
+.in{width:100%;margin-top:12px;background:#060d19;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:10px 0;overflow:hidden}
+summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary em{margin-left:auto;font-style:normal;background:#ffffff14;border-radius:99px;padding:1px 10px;font-size:13px;color:var(--mute)}
+summary::after{content:"\25BE";color:var(--mute)}
+details[open] summary::after{transform:rotate(180deg)}
+.ic{font-size:20px}
+.list{padding:0 16px 6px}
+label{position:relative;display:flex;gap:12px;padding:11px 0;border-top:1px solid #21406a55;cursor:pointer}
+input[type=checkbox]{position:absolute;opacity:0;width:24px;height:24px;left:0;top:11px;margin:0}
+.bx{width:24px;height:24px;border-radius:8px;border:2px solid #5b7396;flex:none;margin-top:1px;display:grid;place-items:center}
+input:checked+.bx{background:var(--lime);border-color:var(--lime)}
+input:checked+.bx::after{content:"";width:6px;height:11px;border:solid #111;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input:focus-visible+.bx{outline:2px solid #fff;outline-offset:2px}
+input:checked~.tx{opacity:.55}
+.ti{display:block;font-weight:600}
+label small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.bd{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.t{font-size:11px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.H{background:var(--lime);color:#111}.M{background:#ffd23d;color:#111}.L{background:#33507a}.f{background:#5a3a7a}
+[hidden]{display:none!important}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 0 50px}
+@media(prefers-reduced-motion:no-preference){.pill{animation:fl 3s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-4px)}}}
+</style>
+<nav><div class="wrap"><div class="logo"><i>⚡</i>FNS TWEAKS</div><button class="btn b1" id="dl" style="padding:9px 16px;font-size:15px">Download</button></div></nav>
+<div class="wrap">
+<section class="hero"><span class="pill">Free for Windows PC</span>
+<h1>Fortnite FPS tweaks, <span>explained</span>.</h1>
+<p class="sub">One download for the Windows settings, a checklist for everything else. Every change is listed, and there's an undo file.</p>
+<div class="cta"><button class="btn b1" id="dl2">Download for Windows</button><a class="btn b2" href="#check">See the checklist</a></div>
+<p class="fine" id="msg">Zip with apply, undo and clean-temp files. It may add a few FPS on its own. The big gains are in the checklist.</p></section>
+<div class="stats"><div><b id="cnt">0</b><span>tweaks</span></div><div><b>3</b><span>files</span></div><div><b>Free</b><span>no sign-up</span></div><div><b>Undo</b><span>included</span></div></div>
+<h2>How it works</h2>
+<div class="steps"><div class="step"><b>1</b>Download and extract the zip</div><div class="step"><b>2</b>Run apply-tweaks.bat</div><div class="step"><b>3</b>Restart, then tick the checklist</div></div>
+<h2 id="check">Your checklist</h2>
+<div class="card"><div class="prog"><div id="ring"><div id="rp">0%</div></div><div><b id="n"></b><small style="display:block;color:#9db2cc">Your ticks are saved on this device.</small></div></div>
+<input id="q" class="in" placeholder="Search tweaks">
+<div class="chips"><button class="chip on" data-v="">All</button><button class="chip" data-v="H">Big gains</button><button class="chip" data-v="n">NVIDIA</button><button class="chip" data-v="a">AMD</button><button class="chip" data-v="l">Laptop</button></div></div>
+<div id="list"></div>
+<div class="card" style="margin-top:14px"><b>What we leave out on purpose</b><br>Turning off Windows Defender, "debloat" scripts and registry cleaners. They can break Windows or remove protection, and they add little FPS.<br><br>undo-tweaks.bat sets Windows back to its usual defaults. clean-temp.bat only deletes temp files and can't be undone. Results depend on your PC, so test in the same map before and after.</div>
+<footer>FNS TWEAKS is not affiliated with Epic Games or Fortnite. Use at your own risk.</footer>
+</div>
+<script>
+//A
+const K={gb:String.raw`HKCU\Software\Microsoft\GameBar`,cs:String.raw`HKCU\System\GameConfigStore`,dvr:String.raw`HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR`,ms:String.raw`HKCU\Control Panel\Mouse`,th:String.raw`HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize`,wm:String.raw`HKCU\Control Panel\Desktop\WindowMetrics`,ad:String.raw`HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced`,ba:String.raw`HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications`,de:String.raw`HKCU\Control Panel\Desktop`,pn:String.raw`HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications`,sk:String.raw`HKCU\Control Panel\Accessibility\StickyKeys`,kr:String.raw`HKCU\Control Panel\Accessibility\Keyboard Response`,tk:String.raw`HKCU\Control Panel\Accessibility\ToggleKeys`,se:String.raw`HKCU\Software\Microsoft\Windows\CurrentVersion\Search`,cd:String.raw`HKCU\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager`};
+const W='REG_DWORD',S='REG_SZ';
+const RT=[[K.gb,'AutoGameModeEnabled',W,1,1],[K.gb,'UseNexusForGameBarEnabled',W,0,1],[K.gb,'ShowStartupPanel',W,0,1],
+[K.cs,'GameDVR_Enabled',W,0,1],[K.cs,'GameDVR_FSEBehaviorMode',W,2,0],[K.cs,'GameDVR_HonorUserFSEBehaviorMode',W,1,0],[K.cs,'GameDVR_DXGIHonorFSEWindowsCompatible',W,1,0],[K.cs,'GameDVR_EFSEFeatureFlags',W,0,0],
+[K.dvr,'AppCaptureEnabled',W,0,1],[K.ms,'MouseSpeed',S,0,1],[K.ms,'MouseThreshold1',S,0,6],[K.ms,'MouseThreshold2',S,0,10],
+[K.th,'EnableTransparency',W,0,1],[K.wm,'MinAnimate',S,0,1],[K.ad,'TaskbarAnimations',W,0,1],[K.ba,'GlobalUserDisabled',W,1,0],
+[K.de,'MenuShowDelay',S,0,400],[K.pn,'ToastEnabled',W,0,1],[K.sk,'Flags',S,506,510],[K.kr,'Flags',S,122,126],[K.tk,'Flags',S,58,62],[K.se,'BingSearchEnabled',W,0,1],
+[K.cd,'SubscribedContent-338389Enabled',W,0,1],[K.cd,'SubscribedContent-338388Enabled',W,0,1],[K.cd,'SystemPaneSuggestionsEnabled',W,0,1],[K.cd,'SilentInstalledAppsEnabled',W,0,1],[K.cd,'SoftLandingEnabled',W,0,1],[K.cd,'PreInstalledAppsEnabled',W,0,1]];
+function bat(on){return ['@echo off','echo Working...'].concat(RT.map(([k,v,t,a,u])=>`reg add "${k}" /v ${v} /t ${t} /d ${on?a:u} /f >nul`),
+['powercfg /setactive '+(on?'8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c':'381b4222-f694-41f0-9685-ff5bb260df2e'),'echo.',
+on?'echo Done. Restart your PC. If you see ERROR above, take a photo.':'echo Undone. Windows defaults set. Restart your PC.','pause','']).join('\r\n')}
+const CL=['@echo off','echo Deleting temp files. Files in use are skipped.',String.raw`del /q /f /s "%TEMP%\*" >nul 2>&1`,String.raw`for /d %%d in ("%TEMP%\*") do rd /s /q "%%d" >nul 2>&1`,'echo Done.','pause',''].join('\r\n');
+function crc(b){let c,t=crc.t||(crc.t=[...Array(256)].map((_,i)=>{c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0}));let r=-1;for(const x of b)r=r>>>8^t[(r^x)&255];return(r^-1)>>>0}
+function zip(files){const e=new TextEncoder(),parts=[],cd=[];let off=0;
+for(const f of files){const nm=e.encode(f.name),c=crc(f.data),len=f.data.length;
+const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,len,true);h.setUint32(22,len,true);h.setUint16(26,nm.length,true);
+parts.push(h.buffer,nm,f.data);
+const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(14,0x21,true);d.setUint32(16,c,true);d.setUint32(20,len,true);d.setUint32(24,len,true);d.setUint16(28,nm.length,true);d.setUint32(42,off,true);
+cd.push(d.buffer,nm);off+=30+nm.length+len}
+let cs=0;for(const x of cd)cs+=x.byteLength;
+const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+return new Blob([...parts,...cd,z.buffer],{type:'application/zip'})}
+//B
+const G=[
+["In the download (automatic)",`
+Game Mode on|L|Windows prioritises your game.
+High performance power plan|M|Biggest effect on laptops. Keep them plugged in.|l
+Game recording and Game Bar off|M|Stops background capture.
+Controller button no longer opens Game Bar|L|Stops random pop-ups mid-game.
+Game Bar start-up tip off|L|No tip panel when a game starts.
+Fullscreen optimizations off for all games|L|Mixed results. Run undo if stutter appears.
+Mouse acceleration off|L|Aim consistency, not more FPS.
+Transparency effects off|L|Less GPU work on the desktop.
+Window and taskbar animations off|L|Windows feels snappier.
+Menu delay removed|L|Menus open instantly.
+Background apps blocked|M|Fewer apps using CPU while you play.
+Pop-up notifications off|M|No pop-ups over your game.
+Sticky Keys prompt off|M|Stops the Shift pop-up mid-fight.
+Filter Keys prompt off|L|Stops the pop-up when Shift is held.
+Toggle Keys prompt off|L|Stops the Num Lock pop-up.
+Windows ads and app suggestions off|L|Less background junk.
+Web results in Start search off|L|Less background searching.
+Optional: clean-temp.bat|L|Deletes temp files. Run it yourself. Can't be undone.`],
+["Fortnite: video settings",`
+Window mode: Fullscreen|M|Lower delay than windowed.
+Rendering mode: Performance|H|Biggest single gain. Looks flatter. Restart Fortnite.
+DirectX 11 on older PCs, DirectX 12 on newer|M|Try both. Keep the smoother one.
+3D resolution: 100%, or 75% for more FPS|H|Blurrier but faster.
+Lower display resolution (stretched)|H|Huge FPS gain. Many pros do it.
+Shadows: Off|H|Big gain on most PCs.
+Global illumination: Off|H|Very heavy. Off for competitive.
+Nanite virtual geometry: Off|H|DX12 only. Heavy on weaker GPUs.
+Ray tracing: Off|H|RTX cards only. Huge FPS cost.|n
+Reflections: Off|M|Small visual loss.
+View distance: Near or Medium|M|Medium is the sweet spot.
+Textures: Low|M|Fixes stutter if your GPU is short on VRAM.
+Meshes: Low|M|Less detail on far objects.
+Effects and post processing: Low|M|Less explosion and fog cost.
+Anti-aliasing off, or DLSS/TSR on Performance|M|DLSS is NVIDIA only.
+Allow multithreaded rendering: On|H|Usually helps on 6 or more CPU cores.
+Frame generation: try on|M|RTX 40 and 50 only. More FPS, a little more delay.|n
+Motion blur: Off|L|Clearer view. Tiny gain.
+Use GPU crash debugging: Off|L|A debug tool you don't need.
+VSync: Off|M|Removes delay. May cause screen tearing.
+Frame rate limit: Unlimited while testing|L|Then cap just above steady FPS.
+NVIDIA Reflex: On|L|Lower input delay, not more FPS.|n
+Show FPS: On|L|So you can measure before and after.`],
+["Fortnite: game settings and launcher",`
+Record replays: Off|M|Saves disk and CPU work.
+Streamer mode: Off|L|Only use it when streaming.
+Voice chat: Off if you don't use it|L|Small CPU saving.
+Spatial audio: Off|L|Small CPU saving.
+Close Epic Games Launcher after Fortnite starts|L|Frees RAM.
+Stop Epic Launcher starting with Windows|L|Fewer startup apps.
+Verify Fortnite files in Epic Launcher|M|Fixes corrupt-file stutter. Library, Fortnite, three dots, Manage.
+Let shaders finish compiling after updates|M|First matches after an update stutter more.
+Test in the same Creative map every time|L|Keeps your before and after fair.
+Keep Fortnite updated|L|Epic ships performance fixes often.`],
+["NVIDIA graphics card",`
+Update your NVIDIA driver|M|From nvidia.com or the NVIDIA App.|n
+Power management mode: Prefer maximum performance|M|Stops the GPU clocking down mid-game.|n
+Low Latency Mode: On|L|Input delay, not FPS.|n
+Threaded optimization: On|M|Lets the driver use more CPU cores.|n
+Shader cache size: Unlimited|M|Fewer stutters after the first run.|n
+Texture filtering quality: High performance|L|Tiny gain, tiny quality loss.|n
+Trilinear optimization: On|L|Small gain.|n
+Vertical sync: Use the 3D application setting|L|Lets Fortnite control VSync.|n
+Max frame rate: Off|L|Use Fortnite's own limit instead.|n
+Background application max frame rate: 30|L|Less GPU use while you alt-tab.|n
+Monitor technology: G-SYNC, if your monitor has it|M|Smoother with no tearing.|n
+Preferred refresh rate: Highest available|M|Stops 60 Hz being used by mistake.|n
+Preferred graphics processor: High-performance NVIDIA|H|Laptops: stops it using the weak chip.|nl
+OpenGL rendering GPU: your NVIDIA card|L|Laptops with two graphics chips.|nl
+NVIDIA App: overlay and Instant Replay off|M|They use GPU. Skip if you use them.|n`],
+["AMD and Intel graphics",`
+Update your AMD driver|M|From amd.com only.|a
+AMD Anti-Lag: On|L|Lower input delay.|a
+AMD Radeon Chill: Off|M|Chill lowers FPS on purpose.|a
+AMD Enhanced Sync: Off|L|Can add delay.|a
+AMD Radeon Boost: try on|L|Lowers resolution when you move, to raise FPS.|a
+AMD Tessellation mode: Override, Off|L|Small gain in some games.|a
+AMD Wait for vertical refresh: Always off|L|Removes delay.|a
+AMD overlay and recording off|M|They use GPU if you don't need them.|a
+AMD FreeSync: On if your monitor has it|M|Smoother with no tearing.|a
+AMD Smart Access Memory: On|M|Needs a supported CPU and a BIOS setting.|ax
+Intel graphics: use two RAM sticks|H|Integrated graphics share RAM, so this matters a lot.
+Intel graphics: update the driver from Intel|M|Fixes game bugs.
+Intel graphics: Windows power mode Best performance|M|Integrated graphics throttle on Balanced.`],
+["Windows settings",`
+Update your graphics driver|M|From NVIDIA, AMD or Intel only.
+Update Windows with stable updates|L|Fixes driver and game bugs.
+Pause updates while you play|M|Update downloads use disk and network.
+Delivery Optimization: other PCs off|L|Stops background uploads.
+Fortnite graphics preference: High performance|H|Settings, Display, Graphics. Laptops.|l
+Test GPU scheduling on and off|L|Settings, Display, Graphics. Keep the faster one.
+Windows HDR off if you don't use it|M|HDR on the desktop can cost FPS.
+Windows scaling: 100%|L|Odd scaling can cause fullscreen glitches.
+Optimizations for windowed games: On|L|Settings, Display, Graphics.
+Variable refresh rate: On|L|If your monitor supports it.
+Spatial Sound: Off|L|Settings, Sound. Small CPU saving.
+Audio enhancements: Off|L|Sound settings, device properties.
+Fast Startup: Off|L|Restart properly to clear drivers.
+Turn off news and widgets on the taskbar|L|Right-click the taskbar.
+Run a Windows Security quick scan|M|Hidden miners and malware eat FPS.
+Turn off Edge startup boost|L|Edge settings, System.
+Chrome: stop running in the background|M|Chrome settings, System.`],
+["Power and storage",`
+Laptop: plugged in, power mode Best performance|H|Unplugged laptops can lose half their FPS.|l
+Processor minimum state: 100%|L|Advanced power settings.
+USB selective suspend: Disabled|L|Stops your mouse sleeping. Advanced power settings.
+PCI Express link state power management: Off|L|Advanced power settings.
+Never turn off the hard disk|L|Advanced power settings.
+Install Fortnite on an SSD|M|Fixes loading stutter.
+Keep 15 to 20 percent of your SSD free|L|Full SSDs slow down.
+Run Storage Sense or Disk Cleanup|L|Frees space and temp files.
+Uninstall apps you never use|L|Fewer background services.`],
+["Background apps and overlays",`
+Close Chrome, recorders and overlays|M|They eat CPU and RAM.
+Discord: Game Overlay off|M|Discord settings, Game Overlay.
+Discord: hardware acceleration off|L|Helps if your CPU is the limit.
+Turn off Wallpaper Engine or live wallpapers|M|They use the GPU all the time.
+Pause OneDrive and cloud syncing|M|Uploads use disk and network.
+Close RGB and hardware software you don't use|M|Armoury Crate, iCUE and others use CPU.
+Turn off unneeded startup apps|L|Task Manager, Startup.
+Check Task Manager for CPU hogs|M|Sort by CPU before you play.
+Don't play videos on a second screen|M|Video uses GPU while you play.`],
+["Network and ping",`
+Use Ethernet instead of Wi-Fi|H|Fewer ping spikes and lag.
+Matchmaking region: closest to you|H|Settings, Game, Matchmaking Region.
+On Wi-Fi: use 5 GHz and sit close|M|Walls and distance add lag.
+Restart your router if ping spikes|M|Clears router glitches.
+Pause downloads and streams on your network|M|Other devices fill your bandwidth.
+Turn off your VPN|M|VPNs usually add ping.
+Router QoS: prioritise your PC|M|Router settings. Helps when others are online.
+Turn on Net Debug Stats|L|See your ping and packet loss in-game.
+Set DNS to 1.1.1.1 or 8.8.8.8|L|Faster page loads. Little effect on in-game ping.
+Update your network adapter driver|L|Device Manager.
+Wi-Fi adapter: power saving off|L|Device Manager, adapter, Power Management.`],
+["Monitor, mouse and keyboard",`
+Monitor at its highest refresh rate|M|Settings, Display, Advanced display.
+Use a DisplayPort cable for high refresh|M|Old HDMI can cap you at 60 Hz.
+Plug your monitor into the graphics card|H|Not the motherboard port. A common mistake.
+Monitor in Game or Fast mode|L|Monitor menu. Lower delay.
+Mouse polling rate: 1000 Hz|L|Higher rates need a strong CPU.
+Windows mouse speed: 6 of 11|L|Keeps movement 1:1 with your mouse.
+Plug mouse and keyboard into the back ports|L|Direct to the motherboard, not a hub.`],
+["Hardware and cooling",`
+Check temps: CPU and GPU under 85°C|M|Use HWiNFO or MSI Afterburner. Hot parts slow down.
+Dust out fans and filters|M|Dusty fans make your PC slow itself down.
+Improve case airflow|M|Fans in at the front, out at the back.
+Plug in all the GPU power cables|M|Every 6 or 8-pin connector. A missing one limits power.
+GPU in the top x16 PCIe slot|M|Check in GPU-Z.
+RAM: enable XMP or EXPO in BIOS|H|RAM runs slow by default. Advanced.|x
+RAM: two sticks, not one|H|Dual channel is a big FPS gain.
+16 GB RAM or more|M|8 GB struggles with Fortnite plus Windows.
+Resizable BAR: On|M|BIOS setting. Needs a supported CPU and GPU.|x
+Mild GPU overclock|M|MSI Afterburner. Small steps, test each one.|x
+Undervolt the GPU if it runs hot|L|Lower heat can keep clocks higher.|x
+Update motherboard chipset drivers|M|From AMD, Intel or your motherboard maker.
+Update BIOS only if you have a problem|L|A bad update can brick a board.|x`],
+["Stutter fixes",`
+Cap FPS slightly below your monitor Hz|L|Even frame times feel smoother.
+Check VRAM use in Task Manager|M|If it's full, lower Textures and Meshes.
+Close other apps if RAM is over 85%|M|Task Manager, Performance.
+Restart your PC before long sessions|M|Clears memory leaks.`]];
+const L=document.getElementById('list');let done=[],id=0,fv='';
+try{done=JSON.parse(localStorage.getItem('fns2'))||[]}catch(e){}
+const NM={H:'BIG',M:'MED',L:'SMALL'},FM={n:'NVIDIA',a:'AMD',l:'LAPTOP',x:'ADVANCED'},IC=['⚡','🎮','🕹️','🟩','🟥','🪟','🔋','🧹','🌐','🖱️','🔧','🎯'];
+G.forEach(([h,tx],gi)=>{const it=tx.split('\n').filter(x=>x.trim()).map(x=>x.split('|')),s=document.createElement('details');s.open=!gi;
+s.innerHTML=`<summary><span class="ic">${IC[gi]}</span><b>${h}</b><em>${it.length}</em></summary><div class="list">`+it.map(([t,i,m,fl=''])=>{id++;return `<label data-i="${i}" data-f="${fl}"><input type=checkbox data-k=${id}${done.includes(id)?' checked':''}><span class="bx"></span><span class="tx"><span class="ti">${t}</span><small>${m}</small><span class="bd"><b class="t ${i}">${NM[i]}</b>${[...fl].map(c=>`<b class="t f">${FM[c]}</b>`).join('')}</span></span></label>`}).join('')+'</div>';L.appendChild(s)});
+cnt.textContent=id;
+function up(){const a=[...L.querySelectorAll('input')],k=a.filter(x=>x.checked),pc=Math.round(100*k.length/a.length);ring.style.background=`conic-gradient(#c6ff3d ${pc*3.6}deg,#1c3a5e 0)`;rp.textContent=pc+'%';n.textContent=k.length+' of '+a.length+' done';try{localStorage.setItem('fns2',JSON.stringify(k.map(x=>+x.dataset.k)))}catch(e){}}
+function ft(){const s=q.value.toLowerCase();L.querySelectorAll('label').forEach(l=>{const d=l.dataset,fl=d.f;let ok=l.textContent.toLowerCase().includes(s);
+if(fv=='H')ok=ok&&d.i=='H';if(fv=='n')ok=ok&&!(fl.includes('a')&&!fl.includes('n'));if(fv=='a')ok=ok&&!(fl.includes('n')&&!fl.includes('a'));if(fv=='l')ok=ok&&fl.includes('l');l.hidden=!ok});
+L.querySelectorAll('details').forEach(x=>{x.hidden=!x.querySelector('label:not([hidden])');if(s||fv)x.open=true})}
+L.onchange=up;q.oninput=ft;
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{fv=b.dataset.v;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));ft()});
+up();
+function go(){const e=new TextEncoder(),a=document.createElement('a');a.href=URL.createObjectURL(zip([{name:'apply-tweaks.bat',data:e.encode(bat(1))},{name:'undo-tweaks.bat',data:e.encode(bat(0))},{name:'clean-temp.bat',data:e.encode(CL)}]));a.download='fns-tweaks.zip';document.body.appendChild(a);a.click();a.remove();msg.textContent='Downloaded. Extract it first, then run apply-tweaks.bat.'}
+dl.onclick=dl2.onclick=go;
+</script>
