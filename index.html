@@ -504,3 +504,37 @@ dl.onclick=dl2.onclick=go;ac.onchange=()=>{ab.disabled=!ac.checked};ab.onclick=(
 <h4>Want to undo?</h4>
 <p>Put your old Fortnite settings back. For Windows changes, search “Create a restore point”, tap System Restore and pick the point you made.</p>
 </details>
+<div style="max-width:648px;margin:16px auto;text-align:center">
+<button class="btn b1" id="xApply">⚡ Download extra tweaks</button>
+<button class="btn b2" id="xUndo">Undo extra tweaks</button>
+</div>
+<script>
+(() => {
+  const save = (name, text) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text.trim().split("\n").join("\r\n")]));
+    a.download = name;
+    a.click();
+  };
+  document.getElementById("xApply").onclick = () => save("fns-extra.bat", String.raw`
+@echo off
+reg add HKCU\Software\Microsoft\GameBar /v AutoGameModeEnabled /t REG_DWORD /d 1 /f
+reg add HKCU\System\GameConfigStore /v GameDVR_Enabled /t REG_DWORD /d 0 /f
+reg add HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR /v HistoricalCaptureEnabled /t REG_DWORD /d 0 /f
+reg add "HKCU\Control Panel\Mouse" /v MouseSpeed /t REG_SZ /d 0 /f
+reg add "HKCU\Control Panel\Mouse" /v MouseThreshold1 /t REG_SZ /d 0 /f
+reg add "HKCU\Control Panel\Mouse" /v MouseThreshold2 /t REG_SZ /d 0 /f
+powercfg /setactive SCHEME_MIN
+echo Done. Restart your PC.
+pause`);
+  document.getElementById("xUndo").onclick = () => save("fns-extra-undo.bat", String.raw`
+@echo off
+reg add HKCU\System\GameConfigStore /v GameDVR_Enabled /t REG_DWORD /d 1 /f
+reg add "HKCU\Control Panel\Mouse" /v MouseSpeed /t REG_SZ /d 1 /f
+reg add "HKCU\Control Panel\Mouse" /v MouseThreshold1 /t REG_SZ /d 6 /f
+reg add "HKCU\Control Panel\Mouse" /v MouseThreshold2 /t REG_SZ /d 10 /f
+powercfg /setactive SCHEME_BALANCED
+echo Back to Windows defaults. Restart your PC.
+pause`);
+})();
+</script>
