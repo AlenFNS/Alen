@@ -449,3 +449,17 @@ function tab(ps){pcw.hidden=ps;psw.hidden=!ps;pcx.hidden=ps;tpc.classList.toggle
 tpc.onclick=()=>tab(false);tps.onclick=()=>tab(true);if(location.hash=='#ps5')tab(true);
 dl.onclick=dl2.onclick=go;ac.onchange=()=>{ab.disabled=!ac.checked};ab.onclick=()=>{save('FNS-Advanced.bat',new Blob([advanced()],{type:'application/octet-stream'}));amsg.textContent='Downloaded. Right-click it and choose Run as administrator, or double-click and accept the prompt.'};bd.onclick=()=>{save('FNS-Fortnite-Booster.bat',new Blob([booster()],{type:'application/octet-stream'}));bmsg.textContent='Downloaded. Keep it, then double-click it each time you want to play.'};dz.onclick=e=>{e.preventDefault();gz()};
 </script>
+<div id="fnsCount" style="position:fixed;right:12px;bottom:12px;z-index:99;background:#0e1c30;color:#fff;padding:8px 14px;border-radius:20px">🔥 <b>0</b> downloads</div>
+<script>
+(() => {
+  const url = a => `https://abacus.jasoncameron.dev/${a}/alenfns-tweaks/downloads`;
+  const show = d => document.querySelector("#fnsCount b").textContent = d.value ?? 0;
+  fetch(url("get")).then(r => r.json()).then(show).catch(() => {});
+
+  ["dl", "dl2"].forEach(id => document.getElementById(id)?.addEventListener("click", () => {
+    if (localStorage.getItem("counted")) return;
+    localStorage.setItem("counted", "1");
+    fetch(url("hit"), { keepalive: true }).then(r => r.json()).then(show).catch(() => {});
+  }));
+})();
+</script>
