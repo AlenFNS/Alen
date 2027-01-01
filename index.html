@@ -115,6 +115,7 @@ const RT=[[K.gb,'AutoGameModeEnabled',W,1,1],[K.gb,'UseNexusForGameBarEnabled',W
 [K.de,'MenuShowDelay',S,0,400],[K.pn,'ToastEnabled',W,0,1],[K.sk,'Flags',S,506,510],[K.kr,'Flags',S,122,126],[K.tk,'Flags',S,58,62],[K.se,'BingSearchEnabled',W,0,1],
 [K.cd,'SubscribedContent-338389Enabled',W,0,1],[K.cd,'SubscribedContent-338388Enabled',W,0,1],[K.cd,'SystemPaneSuggestionsEnabled',W,0,1],[K.cd,'SilentInstalledAppsEnabled',W,0,1],[K.cd,'SoftLandingEnabled',W,0,1],[K.cd,'PreInstalledAppsEnabled',W,0,1],[K.we,'Disabled',W,1,0]];
 function bat(on){return ['@echo off','echo Working...'].concat(RT.map(([k,v,t,a,u])=>`reg add "${k}" /v ${v} /t ${t} /d ${on?a:u} /f >nul`),
+on?['powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c SUB_PROCESSOR PROCTHROTTLEMIN 100','powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c SUB_PCIEXPRESS ASPM 0','powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c SUB_DISK DISKIDLE 0','powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0']:[],
 ['powercfg /setactive '+(on?'8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c':'381b4222-f694-41f0-9685-ff5bb260df2e'),'echo.',
 on?'echo Done. Restart your PC. If you see ERROR above, take a photo.':'echo Undone. Windows defaults set. Restart your PC.','pause','']).join('\r\n')}
 const CL=['@echo off','echo Deleting temp files. Files in use are skipped.',String.raw`del /q /f /s "%TEMP%\*" >nul 2>&1`,String.raw`for /d %%d in ("%TEMP%\*") do rd /s /q "%%d" >nul 2>&1`,'echo Done.','pause',''].join('\r\n');
@@ -130,7 +131,11 @@ const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUi
 return new Blob([...parts,...cd,z.buffer],{type:'application/zip'})}
 function one(){const ap=RT.map(([k,v,t,a])=>`reg add "${k}" /v ${v} /t ${t} /d ${a} /f >nul`),un=RT.map(([k,v,t,a,u])=>`reg add "${k}" /v ${v} /t ${t} /d ${u} /f >nul`);
 return ['@echo off','title FNS TWEAKS','echo.','echo  FNS TWEAKS: Fortnite PC tweaks','echo.','echo  Press ENTER to apply all tweaks','echo  Type U then ENTER to undo (Windows defaults)','echo  Type C then ENTER to clean temp files','echo.','set /p c=Choose: ','if /i "%c%"=="U" goto undo','if /i "%c%"=="C" goto clean',
-':apply','echo Working...',...ap,'powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c','echo.','echo Done. Restart your PC. If you see ERROR above, take a photo.','goto end',
+':apply','echo Working...',...ap,
+'powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c SUB_PROCESSOR PROCTHROTTLEMIN 100',
+'powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c SUB_PCIEXPRESS ASPM 0',
+'powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c SUB_DISK DISKIDLE 0',
+'powercfg /setacvalueindex 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0','powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c','echo.','echo Done. Restart your PC. If you see ERROR above, take a photo.','goto end',
 ':undo','echo Working...',...un,'powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e','echo.','echo Undone. Windows defaults set. Restart your PC.','goto end',
 ':clean','echo Deleting temp files. Files in use are skipped.',String.raw`del /q /f /s "%TEMP%\*" >nul 2>&1`,String.raw`for /d %%d in ("%TEMP%\*") do rd /s /q "%%d" >nul 2>&1`,'echo Done.',':end','pause',''].join('\r\n')}
 function booster(){
@@ -198,6 +203,10 @@ const G=[
 ["In the download (automatic)",`
 Game Mode on|L|Windows prioritises your game.
 High performance power plan|M|Biggest effect on laptops. Keep them plugged in.|l
+Processor minimum state 100% when plugged in|L|Set by the file.
+PCI Express power saving off|L|Set by the file.
+Hard disk never sleeps when plugged in|L|Set by the file.
+USB selective suspend off|L|Set by the file.
 Game recording and Game Bar off|M|Stops background capture.
 Controller button no longer opens Game Bar|L|Stops random pop-ups mid-game.
 Game Bar start-up tip off|L|No tip panel when a game starts.
@@ -504,37 +513,3 @@ dl.onclick=dl2.onclick=go;ac.onchange=()=>{ab.disabled=!ac.checked};ab.onclick=(
 <h4>Want to undo?</h4>
 <p>Put your old Fortnite settings back. For Windows changes, search “Create a restore point”, tap System Restore and pick the point you made.</p>
 </details>
-<div style="max-width:648px;margin:16px auto;text-align:center">
-<button class="btn b1" id="xApply">⚡ Download extra tweaks</button>
-<button class="btn b2" id="xUndo">Undo extra tweaks</button>
-</div>
-<script>
-(() => {
-  const save = (name, text) => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([text.trim().split("\n").join("\r\n")]));
-    a.download = name;
-    a.click();
-  };
-  document.getElementById("xApply").onclick = () => save("fns-extra.bat", String.raw`
-@echo off
-reg add HKCU\Software\Microsoft\GameBar /v AutoGameModeEnabled /t REG_DWORD /d 1 /f
-reg add HKCU\System\GameConfigStore /v GameDVR_Enabled /t REG_DWORD /d 0 /f
-reg add HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR /v HistoricalCaptureEnabled /t REG_DWORD /d 0 /f
-reg add "HKCU\Control Panel\Mouse" /v MouseSpeed /t REG_SZ /d 0 /f
-reg add "HKCU\Control Panel\Mouse" /v MouseThreshold1 /t REG_SZ /d 0 /f
-reg add "HKCU\Control Panel\Mouse" /v MouseThreshold2 /t REG_SZ /d 0 /f
-powercfg /setactive SCHEME_MIN
-echo Done. Restart your PC.
-pause`);
-  document.getElementById("xUndo").onclick = () => save("fns-extra-undo.bat", String.raw`
-@echo off
-reg add HKCU\System\GameConfigStore /v GameDVR_Enabled /t REG_DWORD /d 1 /f
-reg add "HKCU\Control Panel\Mouse" /v MouseSpeed /t REG_SZ /d 1 /f
-reg add "HKCU\Control Panel\Mouse" /v MouseThreshold1 /t REG_SZ /d 6 /f
-reg add "HKCU\Control Panel\Mouse" /v MouseThreshold2 /t REG_SZ /d 10 /f
-powercfg /setactive SCHEME_BALANCED
-echo Back to Windows defaults. Restart your PC.
-pause`);
-})();
-</script>
